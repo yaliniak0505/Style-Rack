@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StyleRack - Online Clothing Showcase">
+  <title>StyleRack | Online Clothing Showcase</title>
+
+  <!-- Google Fonts (works online; fallback fonts are set in CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <header class="navbar" id="home">
+    <a href="#home" class="logo">Style<span>Rack</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-filter="All">Home</a>
+      <a href="#products" data-filter="Men">Men</a>
+      <a href="#products" data-filter="Women">Women</a>
+      <a href="#products" data-filter="Accessories">Accessories</a>
+    </nav>
+
+    <div class="nav-actions">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search products...">
+      <button class="cart-btn" id="cartBtn" aria-label="Open shopping cart">
+        🛒 <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">New Season Collection</p>
+      <h1>Redefine Your Style</h1>
+      <p class="hero-sub">Discover fashion that defines you.</p>
+      <button class="btn-primary" id="shopNowBtn">Shop Now</button>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT COLLECTION ================= -->
+  <section class="products-section" id="products">
+    <h2 class="section-title">Our Collection</h2>
+    <p class="section-sub">Handpicked pieces for every occasion</p>
+
+    <!-- Category filter buttons -->
+    <div class="filters">
+      <button class="filter-btn active" data-category="All">All</button>
+      <button class="filter-btn" data-category="Men">Men</button>
+      <button class="filter-btn" data-category="Women">Women</button>
+      <button class="filter-btn" data-category="Accessories">Accessories</button>
+    </div>
+
+    <!-- Products are created by script.js -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <p class="no-results" id="noResults">No products found. Try a different search.</p>
+  </section>
+
+  <!-- ================= CART PANEL ================= -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <button class="btn-primary full" id="checkoutBtn">Proceed to Checkout</button>
+      <button class="btn-outline full" id="clearCartBtn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- ================= CHECKOUT MODAL ================= -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-box">
+      <button class="close-btn modal-close" id="closeCheckoutBtn" aria-label="Close checkout">✕</button>
+
+      <!-- Step 1: Order summary -->
+      <div id="checkoutSummary">
+        <h3>Order Summary</h3>
+        <div id="summaryList" class="summary-list"></div>
+        <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">₹0</span></div>
+        <div class="summary-row"><span>Delivery</span><span>FREE</span></div>
+        <div class="summary-row total"><span>Total</span><span id="summaryTotal">₹0</span></div>
+        <button class="btn-primary full" id="placeOrderBtn">Place Order</button>
+      </div>
+
+      <!-- Step 2: Confirmation message -->
+      <div id="orderConfirmation" class="confirmation hidden">
+        <div class="tick">✓</div>
+        <h3>Order Placed Successfully!</h3>
+        <p>Thank you for shopping with StyleRack.</p>
+        <p>Order ID: <strong id="orderId"></strong></p>
+        <button class="btn-primary" id="continueBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>About StyleRack</h4>
+        <p>StyleRack is a modern online clothing showcase bringing you elegant, comfortable and trendy fashion for men, women and accessories.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>📍 Pollachi, Tamil Nadu, India</p>
+        <p>📧 support@stylerack.com</p>
+        <p>📞 +91 98765 43210</p>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <div class="social">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener">Twitter</a>
+          <a href="https://www.pinterest.com" target="_blank" rel="noopener">Pinterest</a>
+        </div>
+      </div>
+    </div>
+    <p class="copyright">© 2026 StyleRack. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
